@@ -28,7 +28,7 @@ button,input,select{font:inherit}button{cursor:pointer}.layout{display:grid;grid
  <div class="side-bottom">● وضع المعاينة<br>هذه لوحة تجريبية ببيانات وهمية. ربط Discord غير مفعّل بعد.</div>
 </aside>
 <main class="main">
-<header class="topbar"><button class="hamb" id="menu">☰</button><div class="profile"><span class="avatar">♟</span><span>مشرف البوت</span><span style="color:#ff1838">●</span></div><b style="letter-spacing:1px">ORBIT <span style="color:#ff1838">PANEL</span></b></header>
+<header class="topbar"><button class="hamb" id="menu">☰</button><div class="profile"><button onclick="loginDiscord()" style="background:#5865F2;color:white;border:0;padding:10px 14px;border-radius:9px">تسجيل الدخول بـ Discord</button></div><b style="letter-spacing:1px">ORBIT <span style="color:#ff1838">PANEL</span></b></header>
 <div class="content">
 <section class="page active" id="home">
  <div class="heading"><div><div class="eyebrow">DISCORD BOT MANAGEMENT</div><h1>مركز إدارة البوت</h1><div class="sub">كل أدوات إدارة بوتك في مكان واحد، بتصميم واضح وسريع.</div></div><span class="pill">● متصل الآن — تجريبي</span></div>
@@ -73,5 +73,11 @@ let online=true;document.getElementById('botSwitch').onclick=e=>{online=!online;
 const cmds=[['/ping','قياس سرعة استجابة البوت'],['/ban','حظر عضو'],['/kick','طرد عضو'],['/clear','مسح الرسائل'],['/warn','تحذير عضو'],['/ticket','فتح تذكرة دعم'],['/userinfo','عرض معلومات عضو']];
 document.getElementById('commandList').innerHTML=cmds.map(c=>`<div class="command"><span><b>${c[0]}</b><div class="sub" style="margin-top:5px">${c[1]}</div></span><span class="tag">مفعّل تجريبياً</span></div>`).join('');
 let timer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity=1;t.style.transform='translate(-50%,0)';clearTimeout(timer);timer=setTimeout(()=>{t.style.opacity=0;t.style.transform='translate(-50%,20px)'},2400)}
+const CLIENT_ID = "1583824287456952452";
+
+function loginDiscord() {
+  const url = `https://discord.com/oauth2/authorize?client_id=${CLIENT_ID}&response_type=code&redirect_uri=${encodeURIComponent("http://fi17.bot-hosting.cloud:25946/callback")}&scope=identify%20guilds`;
+  window.location.href = url;
+}
 </script>
 </body></html>
